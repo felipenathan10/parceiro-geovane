@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscando uma Parceira para Geovane Avelino</title>
+    <!-- Carrega o framework Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega fontes do Google Fonts para um design moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Adiciona ícones da Lucide React (simulando a disponibilidade no ambiente) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Configuração do tema Tailwind com as novas fontes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#EF4444', // Um vermelho mais vibrante
+                        darkOverlay: 'rgba(10, 10, 10, 0.7)', // Overlay mais escuro
+                        lightOverlay: 'rgba(255, 255, 255, 0.05)', // Overlay translúcido para o card
+                        gemini: '#525252', // Cinza escuro para destaque Gemini
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para o fundo com a imagem ajustada e overlay de gradiente */
+        .hero-background {
+            /* ESTA URL PRECISA SER ATUALIZADA SE O FICHEIRO FOR USADO FORA DO AMBIENTE DE EDIÇÃO */
+            background-image: url('uploaded:image_cfec00.jpg-aa2939f9-35bb-43ed-89ef-76024ac4c413');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Overlay de gradiente para um visual mais moderno e legibilidade */
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
+        }
+
+        /* Efeito de desfoque atmosférico no overlay principal */
+        .main-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Animações */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseEffect {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .animate-fadeInDown { animation: fadeInDown 1s ease-out forwards; }
+        .animate-fadeInUp { animation: fadeInUp 1s ease-out forwards; }
+        .animate-pulseEffect { animation: pulseEffect 2s infinite; }
+        
+        /* Estilos do Carregamento */
+        .loading-dot {
+            animation: bounce 1.4s infinite ease-in-out both;
+            background-color: currentColor;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin: 0 4px;
+            display: inline-block;
+        }
+        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+    </style>
+</head>
+<body class="font-body">
+
+    <div class="hero-background" role="img" aria-label="Geovane Avelino, um homem sério olhando para a câmera.">
+        <div class="main-overlay absolute inset-0 flex items-center justify-center p-4">
+            
+            <!-- Container central para o conteúdo principal, com design mais moderno -->
+            <div id="mainCard" class="text-center bg-darkOverlay p-8 md:p-12 rounded-2xl shadow-3xl backdrop-filter backdrop-blur-md border border-lightOverlay max-w-xl w-full transition-all duration-500 hover:shadow-red-500/30">
+                
+                <!-- Slogan Principal -->
+                <h1 class="font-heading text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4 animate-fadeInDown" style="animation-delay: 0.2s;">
+                    BUSCANDO UMA PARCEIRA
+                </h1>
+                <h2 class="font-heading text-2xl md:text-4xl font-bold text-primary mb-8 animate-fadeInDown" style="animation-delay: 0.4s;">
+                    PARA GEOVANE AVELINO
+                </h2>
+
+                <!-- Chamada para Ação (CTA) / Descrição -->
+                <p class="text-lg md:text-xl text-gray-200 mb-10 animate-fadeInUp" style="animation-delay: 0.6s;">
+                    Se você é uma mulher em busca de um relacionamento sério, com valores e objetivos em comum, esta é a sua chance.
+                </p>
+
+                <!-- Área de Recursos Gemini -->
+                <div class="space-y-4 pt-4 border-t border-lightOverlay">
+                    <!-- Botão para abrir o Modal de Geração de Mensagem -->
+                    <button 
+                        class="w-full bg-gemini hover:bg-gray-700 text-white font-heading font-bold py-3 px-6 rounded-xl shadow-lg transition duration-300 ease-in-out transform hover:scale-[1.02] active:scale-95 text-base md:text-lg flex items-center justify-center space-x-2"
+                        onclick="showLLMToolbox()"
+                    >
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>Gerar Mensagem de Apresentação ✨</span>
+                    </button>
+
+                    <!-- Botão para Ativar a Análise de Compatibilidade por Voz (TTS) -->
+                    <button 
+                        id="ttsButton"
+                        class="w-full bg-gray-600 hover:bg-gray-700 text-white font-heading font-bold py-3 px-6 rounded-xl shadow-lg transition duration-300 ease-in-out transform hover:scale-[1.02] active:scale-95 text-base md:text-lg flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        onclick="generateTtsCompatibility()"
+                        disabled
+                    >
+                        <i data-lucide="volume-2" class="w-5 h-5"></i>
+                        <span id="ttsButtonText">Análise de Compatibilidade (Voz)</span>
+                    </button>
+                    <audio id="ttsAudio" class="w-full hidden" controls></audio>
+                    <p id="ttsStatus" class="text-xs text-gray-400 mt-1"></p>
+
+                </div>
+
+                <!-- Botão de Ação Original -->
+                <button 
+                    class="mt-8 bg-primary hover:bg-red-700 text-white font-heading font-bold py-4 px-10 rounded-full shadow-xl transition duration-300 ease-in-out transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-primary focus:ring-opacity-60 text-xl md:text-2xl animate-pulseEffect"
+                    onclick="showMessage()"
+                >
+                    Saiba Mais e Candidate-se
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal/Mensagem Simples com design moderno (antigo) -->
+    <div id="messageBox" class="fixed inset-0 bg-black bg-opacity-80 hidden flex items-center justify-center z-50 transition-opacity duration-300" onclick="hideMessage()">
+        <div class="bg-gradient-to-br from-white to-gray-100 p-8 rounded-2xl shadow-3xl max-w-sm mx-4 transform transition-all duration-300 scale-100 border border-gray-200" onclick="event.stopPropagation()">
+            <h3 class="text-2xl font-heading font-bold mb-4 text-primary">Atenção</h3>
+            <p class="text-gray-800 mb-6 font-body">Esta é apenas uma demonstração. Em um site real, este botão o levaria a um formulário de candidatura ou a mais informações sobre Geovane Avelino! O recurso de voz agora está ativo no painel principal.</p>
+            <button 
+                class="w-full bg-primary hover:bg-red-700 text-white font-heading font-semibold py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg"
+                onclick="hideMessage()"
+            >
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL LLM TOOLBOX: Geração de Mensagem -->
+    <div id="llmToolbox" class="fixed inset-0 bg-black bg-opacity-80 hidden flex items-center justify-center z-50 transition-opacity duration-300 p-4" onclick="hideLLMToolbox()">
+        <div class="bg-gradient-to-br from-gray-900 to-gray-800 p-8 rounded-2xl shadow-3xl max-w-lg w-full transform transition-all duration-300 scale-100 border border-gray-700" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-heading font-bold text-white flex items-center space-x-2">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-yellow-400"></i>
+                    <span>Gerador de Mensagem ✨</span>
+                </h3>
+                <button onclick="hideLLMToolbox()" class="text-gray-400 hover:text-white transition"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            
+            <p class="text-gray-400 mb-4 font-body text-sm">Descreva brevemente seus valores e o que procura em um parceiro. O Gemini irá gerar uma mensagem de apresentação envolvente e formal para Geovane.</p>
+
+            <textarea id="profileInput" class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-primary focus:ring-primary focus:ring-1 transition resize-none mb-4 h-24 font-body" placeholder="Ex: Sou profissional de TI, valorizo honestidade e aventura. Procuro um parceiro que goste de viajar e tenha ambição na carreira."></textarea>
+            
+            <button 
+                id="generateButton"
+                class="w-full bg-primary hover:bg-red-700 text-white font-heading font-semibold py-3 rounded-lg transition duration-200 shadow-md hover:shadow-lg flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                onclick="generateIntroMessage()"
+            >
+                <span id="generateButtonText">Gerar Mensagem de Introdução</span>
+                <span id="generateLoading" class="hidden text-white"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></span>
+            </button>
+            
+            <!-- Resultado -->
+            <div id="resultContainer" class="mt-6 p-4 bg-gray-700 rounded-lg border border-gray-600 hidden">
+                <h4 class="text-lg font-heading font-bold text-green-400 mb-2">Mensagem Gerada:</h4>
+                <div id="messageOutput" class="text-sm text-gray-200 whitespace-pre-wrap text-left font-body"></div>
+                <button 
+                    class="mt-3 w-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg transition duration-200"
+                    onclick="copyToClipboard('messageOutput')"
+                >
+                    Copiar Mensagem
+                </button>
+            </div>
+            <p id="geminiError" class="text-red-400 text-sm mt-3 hidden"></p>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais para Firebase (necessárias, mas não usadas para persistência nesta app)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const apiKey = ""; // API Key para Gemini
+        const textGenerationUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const ttsGenerationUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+        // Adiciona os ícones Lucide após o carregamento do DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            // Ativa o botão TTS
+            document.getElementById('ttsButton').disabled = false;
+        });
+
+        /* --- Funções do Modal/Mensagem Simples --- */
+        function showMessage() {
+            document.getElementById('messageBox').classList.remove('hidden');
+        }
+
+        function hideMessage() {
+            document.getElementById('messageBox').classList.add('hidden');
+        }
+
+        /* --- Funções do Modal LLM Toolbox (Geração de Mensagem) --- */
+        function showLLMToolbox() {
+            document.getElementById('llmToolbox').classList.remove('hidden');
+            // Reseta a UI ao abrir
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('geminiError').classList.add('hidden');
+            document.getElementById('profileInput').value = '';
+            document.getElementById('generateButton').disabled = false;
+            document.getElementById('generateButtonText').textContent = 'Gerar Mensagem de Introdução';
+            document.getElementById('generateLoading').classList.add('hidden');
+        }
+
+        function hideLLMToolbox() {
+            document.getElementById('llmToolbox').classList.add('hidden');
+        }
+
+        function copyToClipboard(elementId) {
+            const textToCopy = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const copyButton = document.querySelector(`#${elementId}`).nextElementSibling;
+                const originalText = copyButton.textContent;
+                copyButton.textContent = 'Copiado!';
+                setTimeout(() => {
+                    copyButton.textContent = originalText;
+                }, 1500);
+            }).catch(err => {
+                console.error('Falha ao copiar:', err);
+            });
+        }
+
+        /**
+         * Gera a mensagem de introdução usando a API Gemini (gemini-2.5-flash)
+         */
+        async function generateIntroMessage() {
+            const inputElement = document.getElementById('profileInput');
+            const userProfile = inputElement.value.trim();
+            const outputDiv = document.getElementById('messageOutput');
+            const resultContainer = document.getElementById('resultContainer');
+            const generateButton = document.getElementById('generateButton');
+            const generateButtonText = document.getElementById('generateButtonText');
+            const generateLoading = document.getElementById('generateLoading');
+            const geminiError = document.getElementById('geminiError');
+
+            if (!userProfile) {
+                geminiError.textContent = "Por favor, insira uma breve descrição do seu perfil.";
+                geminiError.classList.remove('hidden');
+                return;
+            }
+            geminiError.classList.add('hidden');
+            resultContainer.classList.add('hidden');
+            outputDiv.textContent = '';
+            
+            // UI de carregamento
+            generateButton.disabled = true;
+            generateButtonText.textContent = 'Gerando...';
+            generateLoading.classList.remove('hidden');
+
+            const systemPrompt = "Você é um assistente de namoro de alto nível. Seu trabalho é criar uma mensagem de introdução formal, envolvente e respeitosa, no idioma Português (Portugal), para Geovane Avelino. A mensagem deve ser baseada no perfil fornecido pelo usuário, focando em compatibilidade de valores e ambições de relacionamento sério. Mantenha o tom profissional e direto. O usuário é uma mulher interessada em Geovane Avelino. Assine apenas como 'Uma Candidata Interessada'.";
+            const userQuery = `Gere uma mensagem de apresentação baseada no seguinte perfil: "${userProfile}"`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetchWithBackoff(textGenerationUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    outputDiv.textContent = text;
+                    resultContainer.classList.remove('hidden');
+                } else {
+                    throw new Error(result.error?.message || "Resposta inválida da API Gemini.");
+                }
+            } catch (error) {
+                console.error("Erro ao gerar mensagem:", error);
+                geminiError.textContent = `Erro: Não foi possível gerar a mensagem. Detalhes: ${error.message}`;
+                geminiError.classList.remove('hidden');
+            } finally {
+                generateButton.disabled = false;
+                generateButtonText.textContent = 'Gerar Mensagem de Introdução';
+                generateLoading.classList.add('hidden');
+                lucide.createIcons(); // Recria ícones dentro do modal
+            }
+        }
+        
+        /* --- Funções da API TTS (Análise de Compatibilidade por Voz) --- */
+        
+        /**
+         * Converte um ArrayBuffer contendo PCM em um Blob de arquivo WAV.
+         * @param {Int16Array} pcm16 - Os dados de áudio PCM de 16 bits.
+         * @param {number} sampleRate - A taxa de amostragem.
+         * @returns {Blob} O objeto Blob do arquivo WAV.
+         */
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const pcmData = pcm16.buffer; // Obtenha o ArrayBuffer subjacente
+            const numSamples = pcm16.length;
+            const fileSize = 44 + numSamples * 2; // Cabeçalho + Dados
+            
+            // Crie o buffer do cabeçalho WAV
+            const buffer = new ArrayBuffer(fileSize);
+            const view = new DataView(buffer);
+            let offset = 0;
+
+            // RIFF chunk
+            writeString(view, offset, 'RIFF'); offset += 4;
+            view.setUint32(offset, fileSize - 8, true); offset += 4;
+            writeString(view, offset, 'WAVE'); offset += 4;
+
+            // fmt chunk
+            writeString(view, offset, 'fmt '); offset += 4;
+            view.setUint32(offset, 16, true); offset += 4; // Subchunk1Size
+            view.setUint16(offset, 1, true); offset += 2;  // AudioFormat (PCM = 1)
+            view.setUint16(offset, numChannels, true); offset += 2;
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            view.setUint32(offset, sampleRate * numChannels * (bitsPerSample / 8), true); offset += 4; // ByteRate
+            view.setUint16(offset, numChannels * (bitsPerSample / 8), true); offset += 2; // BlockAlign
+            view.setUint16(offset, bitsPerSample, true); offset += 2;
+
+            // data chunk
+            writeString(view, offset, 'data'); offset += 4;
+            view.setUint32(offset, numSamples * numChannels * (bitsPerSample / 8), true); offset += 4;
+
+            // Escrever dados PCM (Int16)
+            const pcmView = new Int16Array(pcmData);
+            for (let i = 0; i < pcmView.length; i++, offset += 2) {
+                view.setInt16(offset, pcmView[i], true);
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+
+            function writeString(view, offset, str) {
+                for (let i = 0; i < str.length; i++) {
+                    view.setUint8(offset + i, str.charCodeAt(i));
+                }
+            }
+        }
+        
+        /**
+         * Converte uma string base64 em um ArrayBuffer.
+         */
+        function base64ToArrayBuffer(base64) {
+            const binary_string = window.atob(base64);
+            const len = binary_string.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary_string.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        /**
+         * Gera a análise de compatibilidade por Voz usando a API Gemini TTS.
+         */
+        async function generateTtsCompatibility() {
+            const ttsButton = document.getElementById('ttsButton');
+            const ttsButtonText = document.getElementById('ttsButtonText');
+            const ttsStatus = document.getElementById('ttsStatus');
+            const ttsAudio = document.getElementById('ttsAudio');
+            
+            // Texto para a análise de compatibilidade (simulado para Geovane Avelino)
+            const compatibilityText = "Análise de Compatibilidade de Geovane Avelino. Geovane é um homem com presença forte e que valoriza estabilidade e ambição. A parceira ideal deve complementar a sua determinação com leveza e apoio incondicional. Ele procura uma conexão profunda baseada em confiança e visão de futuro. Para candidatas, o segredo é demonstrar segurança, objetivos claros e um senso de humor apurado.";
+
+            ttsButton.disabled = true;
+            ttsButtonText.innerHTML = '<span class="loading-dot text-white"></span><span class="loading-dot text-white"></span><span class="loading-dot text-white"></span>';
+            ttsStatus.textContent = "Gerando áudio da análise de compatibilidade...";
+            ttsAudio.classList.add('hidden');
+            
+            // Payload para a API Gemini TTS
+            const payload = {
+                contents: [{
+                    parts: [{ text: compatibilityText }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            // Escolhe uma voz com tom "Firme" e profissional (Kore)
+                            prebuiltVoiceConfig: { voiceName: "Kore" } 
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const response = await fetchWithBackoff(ttsGenerationUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType; // Deve ser "audio/L16;rate=24000"
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const match = mimeType.match(/rate=(\d+)/);
+                    if (!match) throw new Error("Não foi possível determinar a taxa de amostragem (sample rate).");
+                    
+                    const sampleRate = parseInt(match[1], 10);
+                    
+                    // 1. Converter Base64 para ArrayBuffer
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    // 2. Criar Int16Array a partir do ArrayBuffer
+                    const pcm16 = new Int16Array(pcmData);
+                    // 3. Converter PCM para Blob WAV
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    // 4. Criar URL do objeto e atribuir ao elemento de áudio
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    ttsAudio.src = audioUrl;
+                    ttsAudio.classList.remove('hidden');
+                    ttsAudio.play();
+                    ttsStatus.textContent = "Áudio pronto! Pressione play para ouvir a análise.";
+                } else {
+                    throw new Error(result.error?.message || "Resposta TTS inválida ou ausente.");
+                }
+
+            } catch (error) {
+                console.error("Erro ao gerar áudio:", error);
+                ttsStatus.textContent = `Erro ao gerar áudio: ${error.message}.`;
+            } finally {
+                ttsButton.disabled = false;
+                ttsButtonText.textContent = 'Análise de Compatibilidade (Voz)';
+            }
+        }
+
+        /* --- Função de Fetch com Backoff Exponencial --- */
+        async function fetchWithBackoff(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429 && response.ok) {
+                        return response;
+                    }
+                    if (response.status === 429 && i < maxRetries - 1) {
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    }
+                    // Em caso de erro, tente ler o JSON para obter a mensagem de erro da API
+                    const errorJson = await response.json();
+                    throw new Error(`Erro API: ${response.status} - ${errorJson.error?.message || response.statusText}`);
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    // Continua o loop para retry
+                }
+            }
+        }
+    </script>
+</body>
+</html>
